@@ -1,0 +1,31 @@
+{% load static %}
+<header class="nav">
+    <div class="nav__inner container">
+        <a class="nav__brand" href="#top">
+            <img class="nav__logo" src="{% static 'images/logo1.png' %}" alt="SATI" width="268" height="66">
+        </a>
+        <nav class="nav__links" aria-label="Principal">
+            <a class="nav__link" href="#servicos">Serviços</a>
+            <a class="nav__link" href="#processo">Processo</a>
+            <a class="nav__link" href="#contato">Contato</a>
+        </nav>
+        <a class="nav__cta" href="#contato">Peça um orçamento</a>
+        <button class="nav__toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu">
+            <span class="nav__toggle-line" aria-hidden="true"></span>
+            <span class="nav__toggle-line" aria-hidden="true"></span>
+        </button>
+    </div>
+</header>
+
+<div class="nav__overlay" id="nav-overlay" aria-hidden="true"></div>
+<aside class="nav__menu" id="nav-menu" role="dialog" aria-modal="true" aria-label="Menu">
+    <nav class="nav__menu-nav" aria-label="Menu principal">
+        <a class="nav__menu-link" href="#servicos">Serviços</a>
+        <a class="nav__menu-link" href="#processo">Processo</a>
+        <a class="nav__menu-link" href="#contato">Contato</a>
+    </nav>
+    <div class="nav__menu-footer">
+        <a class="btn btn--primary btn--lg nav__menu-cta" href="#contato">Peça um orçamento</a>
+        <a class="btn btn--ghost btn--lg nav__menu-cta" href="#contato">Falar com um especialista</a>
+    </div>
+</aside>

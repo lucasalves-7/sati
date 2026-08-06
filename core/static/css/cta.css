@@ -1,0 +1,52 @@
+/* cta.css */
+.cta {
+    padding: clamp(7rem, 12vw, 10rem) 0;
+    text-align: center;
+}
+
+.cta > .container {
+    max-width: 720px;
+}
+
+.cta__title {
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--color-text);
+}
+
+.cta .section__eyebrow {
+    text-transform: uppercase;
+}
+
+.cta__note {
+    margin-top: 1.5rem;
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-regular);
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.cta__text {
+    margin: 1.25rem auto 0;
+    max-width: 32rem;
+    font-size: 1.0625rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.65;
+    color: var(--color-text-secondary);
+}
+
+.cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2.75rem;
+}
+
+@media (max-width: 40em) {
+    .cta__actions .btn {
+        width: 100%;
+    }
+}

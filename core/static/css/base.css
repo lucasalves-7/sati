@@ -1,0 +1,237 @@
+/* base.css — shared primitives: container, buttons, section heads, body */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+}
+
+/* Arquitetura de caixa: padding e borda contam dentro da largura declarada.
+   Sem isto, .container (width:100% + padding) estoura a viewport horizontalmente. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-regular);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Trava de rolagem enquanto o menu movel esta aberto */
+body.nav-locked {
+    overflow: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+p, h1, h2, h3 {
+    margin: 0;
+}
+
+img, svg {
+    display: block;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+/* Section head */
+.section__head {
+    max-width: 640px;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.section__eyebrow {
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 1rem;
+}
+
+.section__title {
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.section__lede {
+    margin-top: 1rem;
+    font-weight: var(--font-weight-regular);
+    font-size: 1.0625rem;
+    color: var(--color-text-secondary);
+    line-height: 1.6;
+}
+
+/* Buttons — tacteis: elevam no hover, assentam no clique, sempre via transform */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-family);
+    font-weight: var(--font-weight-semibold);
+    font-size: 0.9375rem;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--transition-fast),
+                color var(--transition-fast),
+                border-color var(--transition-fast),
+                transform 320ms var(--ease-expo),
+                box-shadow 320ms var(--ease-expo);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-primary-hover);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn--ghost {
+    background-color: transparent;
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn--ghost:hover {
+    border-color: var(--color-text-secondary);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.btn--lg {
+    padding: 1rem 1.75rem;
+    font-size: 1rem;
+}
+
+/* Precedencia visual: um unico foco em vez de outline duplo no hover */
+.btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+@media (max-width: 40em) {
+    .container {
+        padding: 0 1.25rem;
+    }
+}
+
+/*
+ * Revelacao por scroll — progressive enhancement.
+ * Os elementos so partem ocultos quando o JS estiver ativo (.js no <html>),
+ * para que uma falha de script nunca esconda conteudo.
+ * GPU apenas: transform + opacity, curva longa de desaceleracao.
+ */
+.js [data-reveal] {
+    opacity: 0;
+    transform: translateY(var(--reveal-lift));
+    transition: opacity var(--rv-duration, var(--reveal-duration)) var(--ease-expo) var(--reveal-delay, 0ms),
+                transform var(--rv-duration, var(--reveal-duration)) var(--ease-expo) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.js [data-reveal].is-inview {
+    opacity: 1;
+    transform: none;
+}
+
+.js [data-reveal][data-rv="hero"] {
+    --rv-duration: 820ms;
+    --reveal-lift: 22px;
+}
+
+/* Preferencia por menos movimento: tudo instantaneo e quieto */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .btn:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .btn:active {
+        transform: none;
+    }
+}
+
+/* Toque: hover nao "gruda" — elevar e sombra sao para ponteiro fino apenas */
+@media (pointer: coarse) {
+    .btn:hover,
+    .nav__cta:hover,
+    .service:hover,
+    .diff__card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}

@@ -1,0 +1,97 @@
+/* services.css */
+.services {
+    padding: clamp(6rem, 10vw, 8.5rem) 0 clamp(4.5rem, 8vw, 7rem);
+}
+
+.services__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+}
+
+.service {
+    padding: 1.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    background-color: transparent;
+    transition: background-color var(--transition-normal),
+                border-color var(--transition-normal),
+                transform var(--transition-normal) var(--ease-expo),
+                box-shadow var(--transition-normal) var(--ease-expo);
+}
+
+.service:hover {
+    background-color: var(--color-surface-hover);
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.service:focus-within {
+    border-color: var(--color-primary);
+}
+
+.service__title {
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text);
+    line-height: 1.2;
+}
+
+.service__text {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+}
+
+.service__list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--color-border);
+    display: grid;
+    gap: 0.625rem;
+}
+
+.service__list li {
+    position: relative;
+    padding-left: 1.25rem;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+}
+
+.service__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background-color: var(--color-primary);
+}
+
+@media (max-width: 64em) {
+    .services__grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 40em) {
+    .services {
+        padding: 4.5rem 0 4rem;
+    }
+
+    .services__grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .service {
+        padding: 1.5rem;
+    }
+}

@@ -1,0 +1,27 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+.env
+venv/
+
+# Ambiente virtual
+env/
+
+# Banco de dados local
+db.sqlite3
+db.sqlite3-journal
+
+# Uploads locais
+media/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Tooling
+.opencode/
+.impeccable/
+.agents/
+.codex/
