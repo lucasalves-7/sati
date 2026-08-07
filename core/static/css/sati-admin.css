@@ -1,0 +1,665 @@
+/* ============================================================================
+   SATI OS — Django Unfold Admin
+   Camada visual herdada da Landing Page (DESIGN.md).
+   Paleta: ink ground, charcoal cards, hairline borders, signal-blue unico acento.
+   Nada de roxo. Poppins única. Espaço como moeda de design.
+   ============================================================================ */
+
+/* Fonte da marca (mesma da Landing Page). */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ---------------------------------------------------------------------------
+   0. Design tokens (overrides do tema escuro Unfold)
+   --------------------------------------------------------------------------- */
+:root {
+    --sati-ink: #0a0a0a;
+    --sati-card: #111111;
+    --sati-card-raised: #161616;
+    --sati-hairline: rgba(255, 255, 255, 0.08);
+    --sati-hairline-strong: rgba(255, 255, 255, 0.14);
+    --sati-primary: #2563eb;
+    --sati-primary-hover: #3b82f6;
+    --sati-primary-deep: #1d4ed8;
+    --sati-text: #ffffff;
+    --sati-text-secondary: rgba(255, 255, 255, 0.65);
+    --sati-text-muted: rgba(255, 255, 255, 0.38);
+
+    --sati-success: #22c55e;
+    --sati-warning: #facc15;
+    --sati-danger: #ef4444;
+    --sati-info: #3b82f6;
+    --sati-converted: #1d4ed8;
+
+    --sati-radius: 10px;
+    --sati-radius-sm: 8px;
+    --sati-transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fonte da marca em todo o admin. */
+html, body, .dark, .dark body {
+  font-family: "Poppins", "Inter", system-ui, sans-serif;
+}
+
+/* Override das variáveis de cor do Tailwind/Unfold (dark) para a paleta SATI. */
+.dark {
+  --color-base-50: #1c1c1c;
+  --color-base-100: #1a1a1a;
+  --color-base-200: rgba(255, 255, 255, 0.08);
+  --color-base-300: rgba(255, 255, 255, 0.65);
+  --color-base-400: rgba(255, 255, 255, 0.38);
+  --color-base-500: rgba(255, 255, 255, 0.55);
+  --color-base-600: rgba(255, 255, 255, 0.65);
+  --color-base-700: rgba(255, 255, 255, 0.12);
+  --color-base-800: #161616;
+  --color-base-900: #0a0a0a;
+  --color-base-950: #0a0a0a;
+
+  --color-font-important-dark: #ffffff;
+  --color-font-default-dark: rgba(255, 255, 255, 0.8);
+  --color-font-subtle-dark: rgba(255, 255, 255, 0.45);
+  --color-white: #ffffff;
+  --color-red-500: #ef4444;
+}
+
+/* Não deixamos nenhum tom de roxo: garante primary azul em todos os estados. */
+html.dark {
+  --color-primary-50: #eef4ff;
+  --color-primary-100: #dbe7fe;
+  --color-primary-200: #bfd3fe;
+  --color-primary-300: #93b4fd;
+  --color-primary-400: #6090fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+  --color-primary-950: #172554;
+}
+
+/* ---------------------------------------------------------------------------
+   1. Main canvas — ink ground, sem ruido
+   --------------------------------------------------------------------------- */
+html, body {
+    background-color: var(--sati-ink);
+    color: var(--sati-text);
+}
+
+.dark #main {
+    background-color: var(--sati-ink);
+}
+
+#main {
+    background-color: var(--sati-ink);
+}
+
+#content.container {
+    max-width: 960px;
+    padding-top: 1.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   2. Sidebar
+   ------------------------------------------------------------------------- */
+.dark #nav-sidebar {
+    background-color: var(--sati-ink);
+    border-right: 1px solid var(--sati-hairline);
+}
+
+/* Cabeçalho da sidebar — logo SATI. */
+.dark #nav-sidebar .navigation-header,
+.dark nav#nav-sidebar .navigation_header,
+.dark [id="nav-sidebar"] .navigation-header {
+    border-bottom: 1px solid var(--sati-hairline);
+    background-color: transparent;
+}
+
+/* O <a> que envolve o logo. */
+.dark #nav-sidebar a[href="/admin/"],
+.dark nav#nav-sidebar a[aria-label="Home"],
+.dark nav#nav-sidebar img {
+    display: flex;
+    align-items: center;
+}
+
+/* Logo SATI ~40px de altura, proporção original, sem estiramento. */
+.dark #nav-sidebar img,
+.dark nav#nav-sidebar img {
+    height: 40px;
+    width: auto;
+    max-width: 170px;
+    object-fit: contain;
+    object-position: left center;
+    margin: 0 14px;
+}
+
+/* Título de grupo da sidebar. */
+.dark nav#nav-sidebar h2,
+.dark #nav-sidebar h2,
+.dark nav#nav-sidebar [class*="font-semibold"] {
+    color: var(--sati-text-secondary);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 1.1rem;
+}
+
+/* Item de navegação: subtil. */
+.dark nav#nav-sidebar a,
+.dark #nav-sidebar a,
+.dark nav#nav-sidebar .link {
+    color: var(--sati-text-secondary);
+    border-radius: var(--sati-radius-sm);
+    transition: background-color var(--sati-transition), color var(--sati-transition);
+}
+
+.dark nav#nav-sidebar a:hover {
+    color: var(--sati-text);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark nav#nav-sidebar a.active,
+.dark #nav-sidebar a.active {
+    color: var(--sati-text);
+    background-color: rgba(37, 99, 235, 0.12);
+}
+
+.dark nav#nav-sidebar a.active .material-symbols-outlined {
+    color: var(--sati-primary);
+}
+
+/* Separadores suaves entre grupos. */
+.dark nav#nav-sidebar hr.separator,
+.dark #nav-sidebar hr {
+    border-color: var(--sati-hairline);
+}
+
+/* ---------------------------------------------------------------------------
+   3. Tipografia — ritmo do site (headings grandes, mais ar). 
+   ------------------------------------------------------------------------- */
+.dark h1,
+.dark h2,
+.dark [id="content"] h1,
+.dark [id="content"] h2 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--sati-text);
+}
+
+.dark .breadcrumbs,
+.dark .breadcrumbs a {
+    color: var(--sati-text-secondary);
+}
+
+/* ---------------------------------------------------------------------------
+   4. List pages — tabelas leves e respiráveis
+   ------------------------------------------------------------------------- */
+.dark #changelist,
+.dark .changelist-form-container {
+    background-color: transparent;
+}
+
+.dark #result_list,
+.dark table#result_list,
+.dark .result-list {
+    background-color: transparent;
+    border-collapse: separate;
+    border-spacing: 0 var(--spacing-sm);
+}
+
+.dark #result_list thead th {
+    background-color: transparent;
+    color: var(--sati-text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: none;
+    padding: 0.5rem 1rem 1rem 1rem;
+}
+
+.dark #result_list tbody tr {
+    background-color: var(--sati-card);
+    transition: background-color var(--sati-transition), transform var(--sati-transition);
+}
+
+.dark #result_list tbody tr:hover {
+    background-color: var(--sati-card-raised);
+}
+
+/* Remover bordas pesadas entre células — preferir espaço. */
+.dark #result_list tbody td {
+    border: none;
+    border-top: 1px solid var(--sati-hairline);
+    padding: 1rem;
+    color: var(--sati-text-secondary);
+}
+
+.dark #result_list tbody tr:first-child td {
+    border-top: none;
+}
+
+.dark #result_list tbody td a {
+    color: var(--sati-text);
+    text-decoration: none;
+    transition: color var(--sati-transition);
+}
+
+.dark #result_list tbody td a:hover {
+    color: var(--sati-primary);
+}
+
+/* Filtros laterais unificados. */
+.dark #changelist-filter {
+    background-color: var(--sati-card);
+    border: 1px solid var(--sati-hairline);
+    border-radius: var(--sati-radius);
+}
+
+.dark #changelist-filter h2 {
+    color: var(--sati-text-secondary);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.dark #changelist-filter li a {
+    color: var(--sati-text-secondary);
+}
+
+.dark #changelist-filter li.selected a {
+    color: var(--sati-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   5. Empty state — linguagem SATI, leve.
+   ------------------------------------------------------------------------- */
+.dark .empty-results,
+.dark .empty_results {
+    background-color: transparent;
+    border: 1px dashed var(--sati-hairline-strong);
+    border-radius: var(--sati-radius);
+    padding: 4rem 1.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   6. Forms — campo agrupados, textareas controlados
+   ------------------------------------------------------------------------- */
+.dark fieldset,
+.dark .module fieldset {
+    background-color: transparent;
+}
+
+.dark .module h2,
+.dark fieldset.module h2 {
+    color: var(--sati-text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--sati-hairline);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.dark .form-row {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark input[type="tel"],
+.dark input[type="number"],
+.dark input[type="url"],
+.dark select,
+.dark textarea {
+    background-color: var(--sati-card);
+    border: 1px solid var(--sati-hairline);
+    border-radius: var(--sati-radius-sm);
+    color: var(--sati-text);
+    font-family: "Poppins", sans-serif;
+    padding: 0.625rem 0.875rem;
+    transition: border-color var(--sati-transition), box-shadow var(--sati-transition);
+    min-height: 44px;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+    border-color: var(--sati-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    outline: none;
+}
+
+.dark textarea {
+    min-height: 96px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+/* Textarea longa (descrição) ~6 linhas; curta (interesses) ~4 linhas. */
+.dark textarea#id_interests,
+.dark [name="interests"],
+.dark textarea[name="interests"] {
+    min-height: 96px;
+}
+
+.dark textarea#id_optional_description,
+.dark textarea[name="optional_description"] {
+    min-height: 144px;
+}
+
+/* Labels: subir para cima, maiusculas e claros. */
+.dark .form-row label,
+.dark .aligned label,
+.dark label {
+    color: var(--sati-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   7. Botões — estilo Landing Page (azul, transparente, danger).
+   ------------------------------------------------------------------------- */
+.dark .button,
+.dark button,
+.dark input[type="submit"],
+.dark a.orange,
+.dark .submit-row input {
+    border-radius: var(--sati-radius-sm);
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    height: 40px;
+    padding-inline: 1.25rem;
+    transition: background-color var(--sati-transition), border-color var(--sati-transition), color var(--sati-transition);
+}
+
+.dark input[type="submit"] {
+    background-color: var(--sati-primary);
+    color: var(--sati-text);
+    border: 1px solid transparent;
+}
+
+.dark input[type="submit"]:hover {
+    background-color: var(--sati-primary-hover);
+}
+
+/* Botão danger (cancelar / excluir). */
+.dark .deletelink,
+.dark a.deletelink,
+.dark a[href*="delete"] {
+    background-color: transparent;
+    color: var(--sati-danger);
+    border: 1px solid rgba(239, 68, 68, 0.55);
+    border-radius: var(--sati-radius-sm);
+}
+
+.dark .deletelink:hover {
+    background-color: rgba(239, 68, 68, 0.08);
+    color: #f87171;
+}
+
+/* Botão secundário transparente. */
+.dark .submit-row a,
+.dark .cancelbtnlink {
+    background-color: transparent;
+    color: var(--sati-text-secondary);
+    border: 1px solid var(--sati-hairline-strong);
+    border-radius: var(--sati-radius-sm);
+}
+
+/* ---------------------------------------------------------------------------
+   8. Status badges — aplicados via classes sati-badge--* em crm/admin.py
+   ------------------------------------------------------------------------- */
+span.sati-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+span.sati-badge--new {          /* Novo — verde */
+    background-color: rgba(34, 197, 94, 0.14);
+    color: #4ade80;
+}
+
+span.sati-badge--in_progress {  /* Em atendimento — am */
+    background-color: rgba(250, 204, 21, 0.14);
+    color: #fde047;
+}
+
+span.sati-badge--quote_sent {   /* Orçamento enviado — azul */
+    background-color: rgba(59, 130, 246, 0.14);
+    color: #93c5fd;
+}
+
+span.sati-badge--lost {         /* Desistência — vermelho */
+    background-color: rgba(239, 68, 68, 0.14);
+    color: #fca5a5;
+}
+
+span.sati-badge--converted {    /* Convertido — azul escuro */
+    background-color: rgba(29, 78, 216, 0.16);
+    color: #bfdbfe;
+}
+
+/* ---------------------------------------------------------------------------
+   9. Spacing — menos borda, mais ar.
+   ------------------------------------------------------------------------- */
+.dark .module,
+.dark fieldset.module {
+    background-color: transparent;
+    border: none;
+}
+
+.dark #content-main {
+    background-color: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   10. Micro-interactions — subtis e com respeito a reduced-motion.
+   ------------------------------------------------------------------------- */
+.dark #result_list tbody tr,
+.dark input,
+.dark select,
+.dark textarea,
+.dark button {
+    transition: background-color var(--sati-transition), border-color var(--sati-transition),
+        box-shadow var(--sati-transition), color var(--sati-transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   11. Responsividade — sem scroll horizontal, forms empilham.
+   ------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .dark #nav-sidebar {
+        position: sticky;
+        top: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    #content.container {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+
+    .dark #result_list thead,
+    .dark page-list-sortableHeader {
+        display: none;
+    }
+
+    .dark #result_list,
+    .dark #result_list tbody,
+    .dark #result_list tr,
+    .dark #result_list td {
+        display: block;
+        width: 100%;
+    }
+
+    .dark #result_list tbody tr {
+        margin-bottom: 1rem;
+        border-radius: var(--sati-radius);
+    }
+
+    .dark #result_list tbody td {
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 0.75rem 1rem;
+    }
+
+    .dark #result_list tbody td:first-child {
+        font-weight: 500;
+    }
+
+    .dark .form-row {
+        display: block;
+    }
+
+    .dark .form-row input,
+    .dark .form-row select,
+    .dark .form-row textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .dark #content-main {
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .dark #nav-sidebar button,
+    .dark .btn {
+        font-size: 0.8125rem;
+        padding-inline: 0.875rem;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   12. Perfil do Cliente — pagina de CRM leve, sem cartoes pesados.
+   ------------------------------------------------------------------------- */
+/* Cartao de resumo: borda sutil, fundo quase transparente, sem degrade azul. */
+.sati-profile {
+    padding: 1.1rem 1.35rem;
+    border-radius: var(--sati-radius);
+    border: 1px solid var(--sati-hairline, rgba(148, 163, 184, 0.22));
+    background: transparent;
+    max-width: 720px;
+}
+
+.dark .sati-profile {
+    border-color: rgba(148, 163, 184, 0.18);
+    background: rgba(255, 255, 255, 0.015);
+}
+
+.sati-profile__bar {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.sati-profile__code {
+    font-family: var(--sati-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--sati-primary, #3774f2);
+}
+
+.sati-profile__name {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--sati-text, #111827);
+}
+
+.dark .sati-profile__name {
+    color: #f9fafb;
+}
+
+/* Linha de metadados: telefone, cidade, desde — horizontal com separadores. */
+.sati-profile__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.25rem;
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin-bottom: 1rem;
+}
+
+.dark .sati-profile__meta {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.sati-profile__sep {
+    color: var(--sati-hairline, rgba(148, 163, 184, 0.4));
+    font-weight: 700;
+}
+
+/* Unica acao primaria: WhatsApp minimal e discreto. */
+.sati-profile__actions {
+    display: flex;
+}
+
+.sati-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.42rem 0.95rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #16a34a;
+    background: rgba(22, 163, 74, 0.08);
+    border: 1px solid rgba(22, 163, 74, 0.3);
+    border-radius: 999px;
+    text-decoration: none;
+    transition: background-color var(--sati-transition, 0.16s ease), color var(--sati-transition, 0.16s ease),
+        border-color var(--sati-transition, 0.16s ease);
+}
+
+.sati-whatsapp:hover {
+    background: #16a34a;
+    color: #ffffff;
+    border-color: #16a34a;
+}
+
+.dark .sati-whatsapp {
+    color: #4ade80;
+    border-color: rgba(74, 222, 128, 0.35);
+    background: rgba(74, 222, 128, 0.08);
+}
+
+.dark .sati-whatsapp:hover {
+    background: #22c55e;
+    color: #0b1220;
+    border-color: #22c55e;
+}
+
+/* Internal Notes: altura de partida ~120px, redimensionavel manualmente. */
+.dark textarea#id_internal_notes,
+.sati-admin textarea#id_internal_notes {
+    height: 120px !important;
+    min-height: 120px !important;
+    resize: vertical;
+}

@@ -1,0 +1,140 @@
+{% load static %}
+<div class="quote" id="quote" data-quote-modal hidden>
+    <div class="quote__backdrop" data-quote-close></div>
+
+    <div class="quote__panel" role="dialog" aria-modal="true" aria-labelledby="quote-title">
+        <button class="quote__close" type="button" data-quote-close aria-label="Fechar">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+        </button>
+
+        <div class="quote__body">
+            <section class="quote__view" data-quote-view="form">
+                <p class="quote__eyebrow">Orçamento</p>
+                <h2 class="quote__title" id="quote-title">Solicite um orçamento</h2>
+                <p class="quote__lede">
+                    Leva menos de 30 segundos. Nossa equipe utilizará essas informações
+                    para entender melhor o seu projeto.
+                </p>
+
+                <form class="quote__form" id="quote-form" novalidate>
+                    {% csrf_token %}
+
+                    <div class="quote__field" data-field="name">
+                        <label class="quote__label" for="quote-name">Como podemos chamar você?</label>
+                        <input class="quote__input" id="quote-name" name="name" type="text"
+                               autocomplete="name" maxlength="120" placeholder="Seu nome">
+                        <p class="quote__error" data-error></p>
+                    </div>
+
+                    <div class="quote__field" data-field="phone">
+                        <label class="quote__label" for="quote-phone">Qual é o seu WhatsApp?</label>
+                        <input class="quote__input" id="quote-phone" name="phone" type="tel"
+                               autocomplete="tel" maxlength="32" inputmode="tel" placeholder="(00) 00000-0000">
+                        <p class="quote__error" data-error></p>
+                    </div>
+
+                    <fieldset class="quote__field">
+                        <legend class="quote__label">Onde será o projeto?</legend>
+                        <div class="quote__radios">
+                            <label class="quote__option">
+                                <input type="radio" name="project_type" value="residencial">
+                                <span>Residencial</span>
+                            </label>
+                            <label class="quote__option">
+                                <input type="radio" name="project_type" value="comercial">
+                                <span>Comercial</span>
+                            </label>
+                        </div>
+                        <p class="quote__error" data-error></p>
+                    </fieldset>
+
+                    <div class="quote__field" data-field="city">
+                        <label class="quote__label" for="quote-city">Em qual cidade será o projeto?</label>
+                        <input class="quote__input" id="quote-city" name="city" type="text"
+                               autocomplete="address-level2" maxlength="120" placeholder="Cidade">
+                        <p class="quote__error" data-error></p>
+                    </div>
+
+                    <fieldset class="quote__field">
+                        <legend class="quote__label">O que você deseja automatizar?</legend>
+                        <div class="quote__checks">
+                            <label class="quote__option">
+                                <input type="checkbox" name="interests" value="Iluminação">
+                                <span>Iluminação</span>
+                            </label>
+                            <label class="quote__option">
+                                <input type="checkbox" name="interests" value="Cortinas">
+                                <span>Cortinas</span>
+                            </label>
+                            <label class="quote__option">
+                                <input type="checkbox" name="interests" value="Climatização">
+                                <span>Climatização</span>
+                            </label>
+                            <label class="quote__option">
+                                <input type="checkbox" name="interests" value="Segurança">
+                                <span>Segurança</span>
+                            </label>
+                            <label class="quote__option">
+                                <input type="checkbox" name="interests" value="Áudio e vídeo">
+                                <span>Áudio e vídeo</span>
+                            </label>
+                            <label class="quote__option">
+                                <input type="checkbox" name="interests" value="Controle por voz">
+                                <span>Controle por voz</span>
+                            </label>
+                            <label class="quote__option">
+                                <input type="checkbox" name="interests" value="Projeto completo">
+                                <span>Projeto completo</span>
+                            </label>
+                            <label class="quote__option">
+                                <input type="checkbox" name="interests" value="Gostaria de uma consultoria para entender as possibilidades">
+                                <span>Gostaria de uma consultoria para entender as possibilidades</span>
+                            </label>
+                        </div>
+                        <p class="quote__error" data-error></p>
+                    </fieldset>
+
+                    <div class="quote__field">
+                        <label class="quote__option quote__option--toggle">
+                            <input type="checkbox" id="quote-details" data-quote-details-toggle>
+                            <span>Quero compartilhar mais detalhes sobre o projeto.</span>
+                        </label>
+
+                        <div class="quote__details" data-quote-details hidden>
+                            <div class="quote__details-inner">
+                                <label class="quote__label" for="quote-description">Como você imagina o seu projeto?</label>
+                                <textarea class="quote__textarea" id="quote-description" name="description"
+                                          rows="3" placeholder="Conte um pouco sobre a sua ideia. Se preferir, podemos conversar diretamente pelo WhatsApp."
+                                          data-quote-autosize></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="quote__form-error" data-form-error hidden></p>
+
+                    <button class="btn btn--primary btn--lg quote__submit" type="submit" data-quote-submit>
+                        <span data-submit-label>Solicitar orçamento</span>
+                    </button>
+                </form>
+            </section>
+
+            <section class="quote__view" data-quote-view="success" hidden>
+                <h2 class="quote__title">Solicitação recebida!</h2>
+                <p class="quote__lede">
+                    Recebemos as informações do seu projeto. Agora vamos abrir uma conversa no WhatsApp
+                    para que nossa equipe continue o atendimento já conhecendo as suas necessidades.
+                </p>
+                <div class="quote__success-actions">
+                    <a class="btn btn--primary btn--lg" href="#" target="_blank" rel="noopener" data-quote-wa>
+                        Ir para o WhatsApp
+                    </a>
+                    <a class="quote__wa-link" href="#" target="_blank" rel="noopener" data-quote-wa>
+                        Se o WhatsApp não abrir automaticamente, clique aqui.
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>

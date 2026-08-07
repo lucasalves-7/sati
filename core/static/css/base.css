@@ -45,6 +45,11 @@ body.nav-locked {
     overflow: hidden;
 }
 
+/* Trava de rolagem enquanto o modal de orcamento esta aberto */
+body.modal-locked {
+    overflow: hidden;
+}
+
 a {
     color: inherit;
     text-decoration: none;

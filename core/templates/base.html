@@ -13,6 +13,8 @@
 <body>
     {% include "components/navbar.html" %}
     {% block content %}{% endblock %}
+    {% include "components/quote-modal.html" %}
     <script src="{% static 'js/main.js' %}"></script>
+    <script src="{% static 'js/quote.js' %}"></script>
 </body>
 </html>

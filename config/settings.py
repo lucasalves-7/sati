@@ -31,14 +31,23 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'unfold',
+    'unfold.contrib.filters',
+    'unfold.contrib.forms',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'core'
+    'core',
+    'apps.common',
+    'apps.crm',
+    'apps.catalog',
+    'apps.projects',
 ]
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -55,13 +64,14 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.context_processors.whatsapp_link',
             ],
         },
     },
@@ -103,9 +113,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'pt-br'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Sao_Paulo'
 
 USE_I18N = True
 
@@ -118,3 +128,98 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# WhatsApp para o fechamento dos leads.
+# Formato E.164: DDI + DDD + número, sem espaços ou símbolos (ex.: 5521999999999).
+# IMPORTANTE: substituir pelo número oficial da equipe SATI antes de publicar.
+SATI_WHATSAPP_NUMBER = '5524999999999'
+
+
+# ---------------------------------------------------------------------------
+# Django Unfold — interface administrativa oficial do SATI OS.
+# Paleta herdada da identidade SATI (DESIGN.md): ground ink, charcoal cards,
+# hairline borders, azul signal-blue como unico acento. Nada de roxo.
+# Forçado o tema escuro para casar com a Landing Page.
+# ---------------------------------------------------------------------------
+UNFOLD = {
+    "SITE_TITLE": "SATI OS",
+    "SITE_HEADER": "SATI OS",
+    "SITE_LOGO": "/static/images/logo1.png",
+    "SITE_URL": "/",
+    "THEME": "dark",
+    "SIDEBAR": {
+        "show_search": True,
+        "navigation": [
+            {
+                "title": "Projetos",
+                "icon": "construction",
+                "items": [
+                    {"title": "Projetos", "icon": "folder_special", "link": "/admin/projects/project/"},
+                ],
+            },
+            {
+                "title": "CRM",
+                "icon": "sensors",
+                "items": [
+                    {"title": "Leads", "icon": "person_add", "link": "/admin/crm/lead/"},
+                    {"title": "Clientes", "icon": "groups", "link": "/admin/crm/client/"},
+                ],
+            },
+            {
+                "title": "Catálogo Técnico",
+                "icon": "inventory_2",
+                "items": [
+                    {"title": "Produtos", "icon": "category", "link": "/admin/catalog/product/"},
+                    {"title": "Serviços", "icon": "build", "link": "/admin/catalog/service/"},
+                    {"title": "Cat. Produtos", "icon": "sell", "link": "/admin/catalog/productcategory/"},
+                    {"title": "Cat. Serviços", "icon": "work", "link": "/admin/catalog/servicecategory/"},
+                ],
+            },
+            {
+                "title": "Autenticação",
+                "icon": "admin_panel_settings",
+                "items": [
+                    {"title": "Usuários", "icon": "manage_accounts", "link": "/admin/auth/user/"},
+                    {"title": "Grupos", "icon": "shield_person", "link": "/admin/auth/group/"},
+                ],
+            },
+        ],
+    },
+    "COLORS": {
+        "font": {
+            "subtle-light": "#6b7280",
+            "subtle-dark": "rgba(255,255,255,0.55)",
+            "default-light": "#525252",
+            "default-dark": "rgba(255,255,255,0.78)",
+            "important-light": "#0a0a0a",
+            "important-dark": "#ffffff",
+        },
+        "primary": {
+            "50": "#0b1220",
+            "100": "#0e1a33",
+            "200": "#12305e",
+            "300": "#1a4bb4",
+            "400": "#2563eb",
+            "500": "#3774f2",
+            "600": "#2563eb",
+            "700": "#1d4ed8",
+            "800": "#1e40af",
+            "900": "#172554",
+            "950": "#0f172a",
+        },
+        "base": {
+            "50": "#f8f9fa",
+            "100": "#edf0f2",
+            "200": "#dfe3e7",
+            "300": "#c3c9cf",
+            "400": "#8a929c",
+            "500": "#5f6670",
+            "600": "#454c55",
+            "700": "#1f2428",
+            "800": "#0f1113",
+            "900": "#0a0a0a",
+            "950": "#050505",
+        },
+    },
+    "STYLES": ["/static/css/sati-admin.css"],
+}

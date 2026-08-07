@@ -1,0 +1,381 @@
+/* quote.css — modal de captura de lead (primeiro passo do funil SATI).
+   Reutiliza tokens do Design System: cores, tipografia, sombras, raios,
+   easings e a linguagem de movimento do restante do site. */
+
+/* Camada fixa por cima de tudo, incluindo o navbar (--z-modal > --z-navbar). */
+.quote {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+}
+
+.quote[hidden] {
+    display: none;
+}
+
+.quote__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.quote.is-open .quote__backdrop {
+    opacity: 1;
+}
+
+.quote__panel {
+    position: relative;
+    width: 100%;
+    max-width: 36rem;
+    max-height: min(88vh, 54rem);
+    display: flex;
+    flex-direction: column;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-hover);
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+    transition: opacity var(--transition-normal),
+                transform var(--transition-normal) var(--ease-expo);
+}
+
+.quote.is-open .quote__panel {
+    opacity: 1;
+    transform: none;
+}
+
+/* Botao de fechar — flutua sobre o painel, fora do fluxo do body rolavel. */
+.quote__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color var(--transition-fast),
+                background-color var(--transition-fast),
+                border-color var(--transition-fast);
+}
+
+.quote__close svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.quote__close:hover {
+    color: var(--color-text);
+    border-color: var(--color-text-secondary);
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.quote__body {
+    overflow-y: auto;
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    overscroll-behavior: contain;
+}
+
+.quote__view {
+    display: flex;
+    flex-direction: column;
+}
+
+.quote__view[hidden] {
+    display: none;
+}
+
+.quote__eyebrow {
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+}
+
+.quote__title {
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--color-text);
+    padding-right: 2.5rem;
+}
+
+.quote__lede {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+}
+
+/* --- Formulario --- */
+.quote__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.quote__field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.quote__label {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+}
+
+.quote__input,
+.quote__textarea {
+    width: 100%;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--border-radius-md);
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.5;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color var(--transition-fast),
+                background-color var(--transition-fast);
+}
+
+.quote__input::placeholder,
+.quote__textarea::placeholder {
+    color: var(--color-text-disabled);
+}
+
+.quote__input:hover,
+.quote__textarea:hover {
+    border-color: var(--color-text-disabled);
+}
+
+.quote__input:focus,
+.quote__textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background-color: rgba(37, 99, 235, 0.04);
+}
+
+.quote__textarea {
+    resize: none;
+    min-height: 5rem;
+}
+
+/* Grupo de radio/checkbox — opcoes grandes e tacteis */
+.quote__radios,
+.quote__checks {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.quote__radios {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.quote__option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    background: var(--color-background);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-regular);
+    line-height: 1.45;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color var(--transition-fast),
+                background-color var(--transition-fast),
+                transform 320ms var(--ease-expo);
+}
+
+.quote__option:hover {
+    border-color: var(--color-text-secondary);
+}
+
+.quote__option:has(input:checked) {
+    border-color: var(--color-primary);
+    background-color: rgba(37, 99, 235, 0.08);
+}
+
+.quote__option input {
+    margin: 0.15rem 0 0;
+    flex: 0 0 auto;
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+/* Toggle de detalhes — revelacao suave por dobra da grid */
+.quote__option--toggle {
+    border-color: transparent;
+    background: transparent;
+    padding-left: 0;
+}
+
+.quote__option--toggle:hover {
+    border-color: transparent;
+    background: transparent;
+}
+
+.quote__option--toggle:has(input:checked) {
+    border-color: transparent;
+    background: transparent;
+}
+
+.quote__details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows var(--transition-normal) var(--ease-expo),
+                opacity var(--transition-normal);
+}
+
+.quote__details[hidden] {
+    display: none;
+}
+
+.quote__details.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.quote__details-inner {
+    overflow: hidden;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.quote__details.is-open .quote__details-inner {
+    padding-top: 0.75rem;
+}
+
+/* Erros */
+.quote__error {
+    display: none;
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-error);
+}
+
+.quote__field.has-error .quote__input,
+.quote__field.has-error .quote__textarea,
+.quote__field.has-error .quote__option {
+    border-color: var(--color-error);
+}
+
+.quote__field.has-error .quote__error {
+    display: block;
+}
+
+.quote__form-error {
+    margin: 0;
+    padding: 0.75rem 0.875rem;
+    border-radius: var(--border-radius-md);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.08);
+    color: var(--color-text);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+/* Envio */
+.quote__submit {
+    width: 100%;
+    margin-top: 0.25rem;
+}
+
+.quote__submit.is-loading {
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+/* Estado de sucesso */
+.quote__success-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.quote__wa-link {
+    align-self: center;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color var(--transition-fast);
+}
+
+.quote__wa-link:hover {
+    color: var(--color-text);
+}
+
+/* Preferencia por menos movimento — a regra global de base.css ja zera
+   duracoes; aqui garantimos que nada inicie deslocado. */
+@media (prefers-reduced-motion: reduce) {
+    .quote__panel {
+        transform: none;
+    }
+}
+
+/* Movel: painel quase full-width, alvo de toque amplo, sem overflow. */
+@media (max-width: 40em) {
+    .quote {
+        padding: 0.75rem;
+    }
+
+    .quote__panel {
+        max-width: none;
+        max-height: calc(100dvh - 1.5rem);
+        border-radius: var(--border-radius-lg);
+    }
+
+    .quote__body {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .quote__radios {
+        grid-template-columns: 1fr;
+    }
+
+    .quote__option {
+        min-height: 3.25rem;
+        align-items: center;
+    }
+}

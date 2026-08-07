@@ -1,0 +1,345 @@
+/* SATI OS Admin — theme override for Django Unfold.
+   Espelha a identidade visual da Landing Page (DESIGN.md):
+   fundo preto, cards charcoal, bordas hairline, azul #2563eb como unico
+   acento, tipografia limpa e espaco generoso. Elimina o lila padrao do Unfold. */
+
+/* --------------------------------------------------------------------------
+ * SURFACE BASE — a tela inteira herda o ground ink da landing.
+ * -------------------------------------------------------------------------- */
+:root {
+    /* Reforca os tokens SAC no contexto do admin (CSS vars do Unfold). */
+    --sati-bg: #0a0a0a;
+    --sati-card: #111111;
+    --sati-card-hover: #161616;
+    --sati-border: rgba(255, 255, 255, 0.08);
+    --sati-ink: #ffffff;
+    --sati-mist: rgba(255, 255, 255, 0.65);
+    --sati-haze: rgba(255, 255, 255, 0.38);
+    --sati-accent: #2563eb;
+    --sati-accent-hover: #3b82f6;
+    --sati-danger: #ef4444;
+    --sati-success: #22c55e;
+    --sati-warning: #f59e0b;
+}
+
+/* base-50 = fundo do painel principal */
+html, body, #page, #main, #content, .theme-root {
+    background-color: var(--sati-bg);
+}
+
+/* Barra lateral */
+#nav-sidebar,
+#nav-sidebar-inner,
+.bg-base-50[data-sidebar],
+aside#container {
+    background-color: var(--sati-bg);
+    border-color: var(--sati-border);
+}
+
+/* --------------------------------------------------------------------------
+   TIPOGRAFIA — Poppins como a Landing Page; hierarquia por peso.
+   --------------------------------------------------------------------------- */
+body {
+    font-family: "Poppins", -apple-system, "Segoe UI", sans-serif;
+    color: var(--sati-ink);
+    font-size: 0.875rem;
+    letter-spacing: 0.01em;
+}
+
+h1, h2, h3, h4 {
+    font-family: "Poppins", sans-serif;
+    color: var(--sati-ink);
+}
+
+/* --------------------------------------------------------------------------
+   CABEÇALHO / NAVBAR superior
+   --------------------------------------------------------------------------- */
+#header, .header {
+    background-color: var(--sati-card);
+    border-bottom: 1px solid var(--sati-border);
+}
+
+/* --------------------------------------------------------------------------
+   SIDEBAR — navegação agrupada "CRM"
+   --------------------------------------------------------------------------- */
+#nav-sidebar .nav-link,
+#nav-sidebar a[class*="nav-"] {
+    color: var(--sati-mist);
+}
+
+#nav-sidebar .nav-link:hover,
+#nav-sidebar a[class*="nav-"]:hover {
+    color: var(--sati-ink);
+}
+
+#nav-sidebar .nav-link.active,
+#nav-sidebar a[class*="nav-"].active {
+    background-color: rgba(37, 99, 235, 0.12);
+    color: var(--sati-accent);
+}
+
+#container h2, .app-header h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sati-haze);
+}
+
+/* ----------------------------------------------------------------------------
+   CARDS / FIELDSETS — superficie charcoal com hairline, sem sombra pesada.
+   --------------------------------------------------------------------------- */
+.form-rows,
+fieldset.module,
+.module {
+    background-color: var(--sati-card);
+    border: 1px solid var(--sati-border);
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.form-row {
+    border-color: var(--sati-border);
+}
+
+.form-rows .module,
+.aligned .module {
+    border: 1px solid var(--sati-border);
+    border-radius: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   INPUTS — fundo de tinta, texto branco. Focus azul.
+   --------------------------------------------------------------------------- */
+input[type="text"], input[type="tel"], input[type="email"], input[type="url"],
+input[type="number"], input[type="password"], input[type="search"],
+textarea, select, .vLargeTextField, .vTextField, .vManyToManyField, .selector-chooser input {
+    background-color: var(--sati-bg);
+    color: var(--sati-ink);
+    border: 1px solid var(--sati-border);
+    border-radius: 8px;
+    padding: 0.625rem 0.75rem;
+    min-height: 2.5rem;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--sati-accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   TEXTAREAS — enxutas, com reamedge manual para crescer.
+   --------------------------------------------------------------------------- */
+textarea {
+    resize: vertical;
+    min-height: 4rem;
+}
+
+.field-interests textarea,
+#id_interests {
+    height: 6rem;   /* ~4 linhas */
+}
+
+.field-optional_description textarea,
+#id_optional_description {
+    height: 8rem;   /* ~6 linhas */
+}
+
+/* Client: texto de notas internas também enxuto. */
+#id_internal_notes {
+    height: 6rem;
+}
+
+/* Evita que textareas tomem meia tela por padrão. */
+textarea.form-control, textarea[style*="height"] {
+    max-height: 16rem;
+}
+
+/* --------------------------------------------------------------------------
+   BOTÕES — Primary azul; Secondary transparente com hairline; Danger vermelho.
+   --------------------------------------------------------------------------- */
+button, .button, a.button, .submit-row input {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+    border-radius: 8px !important;
+    padding: 0.5rem 1.25rem;
+}
+
+/* Botão primário azul */
+button[type="submit"], .submit-row input[type="submit"],
+.sav, input[type="submit"], a.addlink {
+    background-color: var(--sati-accent) !important;
+    color: #ffffff !important;
+    border: 1px solid var(--sati-accent) !important;
+}
+
+button[type="submit"]:hover, .submit-row input[type="submit"]:hover,
+input[type="submit"]:hover {
+    background-color: var(--sati-accent-hover) !important;
+    border-color: var(--sati-accent-hover) !important;
+}
+
+/* Secondary — transparente com hairline */
+.button.ghost, .submit-title, .addlink, .button, .btn-secondary,
+.button.secondary, a .button {
+    background: transparent !important;
+    color: var(--sati-ink) !important;
+    border: 1px solid var(--sati-border) !important;
+}
+
+.button:hover, a.button:hover, .btn:hover {
+    border-color: var(--sati-ink);
+}
+
+/* Danger — apenas Delete */
+.deletelink, a.deletelink, .delete .button {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: var(--sati-danger) !important;
+    border: 1px solid rgba(239, 68, 68, 0.5) !important;
+}
+
+/* Remover qualquer acento roxo herança do Unfold */
+a:not(.subheader-list-row a) {
+    color: var(--sati-accent);
+}
+
+a:hover {
+    color: var(--sati-accent-hover);
+}
+
+/* --------------------------------------------------------------------------
+   BADGES DE STATUS — pequenos, arredondados, elegantes.
+   --------------------------------------------------------------------------- */
+.sati-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.175rem 0.625rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+
+.sati-badge::before {
+    content: "";
+    width: 0.4375rem;
+    height: 0.4375rem;
+    border-radius: 999px;
+    background: currentColor;
+}
+
+.sati-badge--new { color: var(--sati-success); }
+.sati-badge--new { background: rgba(34, 197, 94, 0.1); }
+
+.sati-badge--in_progress { color: var(--sati-warning); }
+.sati-badge--in_progress { background: rgba(245, 158, 11, 0.1); }
+
+.sati-badge--quote_sent { color: var(--sati-accent); }
+.sati-badge--quote_sent { background: rgba(37, 99, 235, 0.1); }
+
+.sati-badge--lost { color: var(--sati-danger); }
+.sati-badge--lost { background: rgba(239, 68, 68, 0.1); }
+
+.sati-badge--converted { color: #1d4ed8; }
+.sati-badge--converted { background: rgba(29, 78, 216, 0.16); }
+/* --------------------------------------------------------------------------
+   PÁGINA DE DETALHE — header no topo + grupos em cards.
+   --------------------------------------------------------------------------- */
+.sati-entity-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--sati-card);
+    border: 1px solid var(--sati-border);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+}
+
+.sati-entity-header__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.sati-entity-header__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--sati-mist);
+    font-size: 0.8125rem;
+}
+
+.sati-entity-header__meta span b {
+    color: var(--sati-ink);
+    font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   ESPAÇAMENTO e SANGUE — pilhos grandes entre grupos, sem vazios nos inputs.
+   -------------------------------------------------------------------------- */
+.module .form-row, .form-rows .form-row {
+    padding: 1rem 0;
+    margin: 0 0 1rem 0;
+}
+
+.module .field-row, .aligned .form-row {
+    margin-bottom: 1.25rem;
+}
+
+.form-row label, .aligned label {
+    color: var(--sati-mist);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    margin-bottom: 0.375rem;
+    display: block;
+}
+
+/* Descrição/helptext discreta, Cinza */
+.help, .help_text, .timezonewarning, p.help {
+    color: var(--sati-haze) !important;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVO — cards empilham; sem overflow horizontal.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .form-rows, .module {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 767px) {
+    #content-main, #changelist {
+        overflow-x: hidden;
+    }
+
+    .sati-entity-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .module, .form-rows {
+        margin: 0 0 1rem 0;
+    }
+
+    input, textarea, select {
+        width: 100%;
+    }
+}
+
+/* Tamanho médio de linhas de tabela Changelist */
+#result_list td, #result_list th {
+    padding: 0.75rem 1rem;
+}
+
+/* Preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
