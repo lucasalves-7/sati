@@ -96,16 +96,22 @@ def create_lead(request):
 
     interests = [label for label in INTEREST_LABELS if label in raw_interests]
 
-    lead = Lead.objects.create(
-        name=name,
-        phone=phone,
-        city=city,
-        project_type=project_type,
-        interests=", ".join(interests),
-        optional_description=description,
-        lead_source=LeadSource.LANDING_PAGE,
-        status=LeadStatus.NEW,
-    )
+    if getattr(settings, "SATI_PERSIST_LEADS", True):
+        lead = Lead.objects.create(
+            name=name,
+            phone=phone,
+            city=city,
+            project_type=project_type,
+            interests=", ".join(interests),
+            optional_description=description,
+            lead_source=LeadSource.LANDING_PAGE,
+            status=LeadStatus.NEW,
+        )
+        lead_id = lead.pk
+    else:
+        # Ambiente serverless (Vercel): sem SQLite persistente. O lead segue
+        # apenas para o WhatsApp; nenhuma escrita no banco é tentada.
+        lead_id = None
 
     message = _build_message(
         {
@@ -121,7 +127,7 @@ def create_lead(request):
     return JsonResponse(
         {
             "ok": True,
-            "lead_id": lead.pk,
+            "lead_id": lead_id,
             "whatsapp_url": _whatsapp_url(message),
         }
     )

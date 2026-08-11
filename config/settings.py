@@ -10,22 +10,54 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.0/ref/settings/
 """
 
+import os
+
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
+# ---------------------------------------------------------------------------
+# Configuração sensível vinda de variáveis de ambiente (Vercel / produção).
+# ---------------------------------------------------------------------------
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-a2^ea8g%ol(%)r396vskr-gbxnj5jz%8$&qx!wfbph5-a_-n9o'
+# Obrigatória via ambiente — nunca hardcoded no repositório.
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "").strip()
+if not SECRET_KEY:
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY não definida. Gere uma nova com: "
+        'python -c "from django.core.management.utils import '
+        'get_random_secret_key; print(get_random_secret_key())"'
+    )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Em produção, defina DJANGO_DEBUG=false (a Vercel termina o TLS na borda).
+DEBUG = os.environ.get("DJANGO_DEBUG", "true").strip().lower() in ("1", "true", "yes", "on")
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
+    if host.strip()
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
+]
+
+# Segurança HTTPS atrás do proxy da Vercel (que termina o TLS e repassa o
+# protocolo original por X-Forwarded-Proto).
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+if not DEBUG:
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_SSL_REDIRECT = True
 
 
 # Application definition
@@ -131,8 +163,13 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # WhatsApp para o fechamento dos leads.
 # Formato E.164: DDI + DDD + número, sem espaços ou símbolos (ex.: 5521999999999).
-# IMPORTANTE: substituir pelo número oficial da equipe SATI antes de publicar.
-SATI_WHATSAPP_NUMBER = '5524999999999'
+# Sobrescreva em produção via SATI_WHATSAPP_NUMBER.
+SATI_WHATSAPP_NUMBER = os.environ.get("SATI_WHATSAPP_NUMBER", "5524999999999")
+
+# Persistência de Lead no SQLite. Desativada automaticamente na Vercel
+# (filesystem efêmero/read-only): o site segue funcionando e o lead é enviado
+# ao WhatsApp sem escrita no banco. Localmente permanece ativa (SQLite normal).
+SATI_PERSIST_LEADS = os.environ.get("VERCEL", "") != "1"
 
 
 # ---------------------------------------------------------------------------

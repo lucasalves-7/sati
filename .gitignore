@@ -14,6 +14,9 @@ db.sqlite3-journal
 # Uploads locais
 media/
 
+# Estáticos coletados (artefato do collectstatic)
+staticfiles/
+
 # IDE / OS
 .idea/
 .vscode/
