@@ -5,12 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SATI - Automação Residencial e Corporativa</title>
+    <meta name="description" content="Automação residencial e corporativa com projeto, instalação e suporte da mesma equipe — iluminação, clima, segurança e voz em um único ecossistema.">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SATI - Automação Residencial e Corporativa">
+    <meta property="og:description" content="Tecnologia que trabalha. Você vive. Automação residencial e corporativa com projeto, instalação e suporte da mesma equipe.">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" href="{% static 'images/favicon.png' %}">
     <link rel="apple-touch-icon" href="{% static 'images/favicon.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
     <link rel="stylesheet" href="{% static 'css/main.css' %}">
     <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     {% include "components/navbar.html" %}
     {% block content %}{% endblock %}
     {% include "components/quote-modal.html" %}

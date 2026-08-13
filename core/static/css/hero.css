@@ -17,9 +17,14 @@
 }
 
 /* ------------------------------------------------------------------
- * Fundo do hero — um campo que "acorda" quieto.
- * Camada inteira limitada a <=5% de opacidade efetiva. Tudo atras do
- * conteudo (z-index 0). Som um alvo consciente para parallax em scroll.
+ * Fundo do hero — camadas quase escuras que "respiram" devagar.
+ * Composicao (base -> topo):
+ *   base    gradiente de profundidade sobre o preto do site
+ *   glow    luz azul central, intensidade varia em ~16s
+ *   field   linhas de fluxo curvas + pontos luminosos que as percorrem
+ *   noise   granulado quase invisivel (.hero__bg::after)
+ * Decorativo (aria-hidden), totalmente autonomo (sem interacao de
+ * cursor) e sempre atras do conteudo (z-index 0).
  * ------------------------------------------------------------------ */
 .hero__bg {
     position: absolute;
@@ -27,30 +32,41 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
+    background: linear-gradient(180deg, #050505 0%, var(--color-background) 78%);
 }
 
-/* Luz suave que respira — vida sem fenomeno */
+.js .hero__bg {
+    animation: hero-bg-in 900ms var(--ease-expo) forwards;
+}
+
+/* Granulado de filme, quase imperceptivel — tira o "flat solido" do preto */
+.hero__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='160'%20height='160'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.8'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+    opacity: 0.028;
+}
+
+/* Luz central que respira — profundidade no preto, nunca um circulo visivel */
 .hero__bg-glow {
     position: absolute;
-    top: -24%;
+    top: -30%;
     left: 50%;
-    width: 94vw;
-    height: 104vh;
+    width: min(96vw, 1200px);
+    height: 108vh;
     transform: translateX(-50%);
-    background: radial-gradient(closest-corner, rgba(37, 99, 235, 0.24), transparent 68%);
+    background: radial-gradient(closest-corner, rgba(37, 99, 235, 0.22), transparent 66%);
     opacity: 0;
-    animation: hero-glow-breathe 11s ease-in-out infinite;
-    will-change: opacity;
+    animation: hero-glow-breathe 16s ease-in-out infinite;
+    will-change: opacity, transform;
 }
 
-/* Fluir de curvas ultra-finas que derivam lentamente na horizontal */
+/* Campo de linhas — pura geometria, o fluxo vive no SVG abaixo */
 .hero__bg-field {
     position: absolute;
     inset: -6% 0;
-    opacity: 0.047;
-    animation: hero-field-flow 64s ease-in-out infinite alternate,
-               hero-field-breathe 16s ease-in-out infinite;
-    will-change: transform, opacity;
 }
 
 .hero__bg-curves {
@@ -58,25 +74,30 @@
     height: 100%;
 }
 
-/* Particulas: as unicas "coisas vivas" — sobem devagar e somem */
-.hero__bg-particles {
-    position: absolute;
-    inset: 0;
-    opacity: 1;
+/* Cada linha flui sozinha: duracao, amplitude e atraso individuais evitam
+ * que o campo se mova sincronizado (sensacao de fluxo organico). */
+.hero__bg-curves .curve {
+    fill: none;
+    stroke: url(#sat-flow);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+    stroke-opacity: var(--o, 0.12);
+    vector-effect: non-scaling-stroke;
+    animation: curve-flow var(--fdur, 18s) ease-in-out var(--fdelay, 0s) infinite alternate;
+    will-change: transform;
 }
 
-.hero__bg-particles .particle {
-    position: absolute;
-    bottom: -8%;
-    left: var(--x);
-    width: var(--s);
-    height: var(--s);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.9), transparent 70%);
-    opacity: 0;
-    animation: hero-particle-rise var(--d, 28s) var(--ease-snap) infinite;
-    animation-delay: var(--delay, 0s);
-    will-change: transform, opacity;
+.curve--d1 { --fdur: 18s; --amp: 16px; --fdelay: 0s; }
+.curve--d2 { --fdur: 23s; --amp: 12px; --fdelay: -4s; }
+.curve--d3 { --fdur: 17s; --amp: 10px; --fdelay: -11s; }
+.curve--d4 { --fdur: 26s; --amp: 20px; --fdelay: -7s; }
+.curve--d5 { --fdur: 20s; --amp: 8px;  --fdelay: -2s; }
+.curve--d6 { --fdur: 22s; --amp: 14px; --fdelay: -14s; }
+.curve--d7 { --fdur: 19s; --amp: 18px; --fdelay: -9s; }
+
+/* Pontos de energia percorrendo as linhas — poucos, sempre < 10 */
+.hero__bg-curves .dot {
+    opacity: var(--do, 0.28);
 }
 
 /* Sinal discreto de continuidade — um fio com um ponto que desce devagar */
@@ -121,8 +142,15 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, transparent, var(--color-text-secondary));
-    animation: hero-scroll-cue 2.6s var(--ease-snap) infinite;
+    background: linear-gradient(
+        to bottom,
+        rgba(37, 99, 235, 0) 0%,
+        rgba(37, 99, 235, 0) 18%,
+        rgba(37, 99, 235, 0.6) 48%,
+        rgba(37, 99, 235, 0) 82%,
+        rgba(37, 99, 235, 0) 100%
+    );
+    animation: hero-scroll-cue 3.4s var(--ease-snap) infinite;
 }
 
 @keyframes hero-scroll-cue {
@@ -132,30 +160,30 @@
 
 @media (max-width: 40em) {
     .hero__scroll {
-        display: none;
+        bottom: 1.25rem;
     }
 }
 
+@keyframes hero-bg-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
 @keyframes hero-glow-breathe {
-    0%, 100% { opacity: 0.02; }
-    50% { opacity: 0.058; }
+    0%, 100% { opacity: 0.015; transform: translate3d(-50%, 0, 0) scale(0.985); }
+    50% { opacity: 0.06; transform: translate3d(-50%, 0, 0) scale(1.02); }
 }
 
-@keyframes hero-field-breathe {
-    0%, 100% { opacity: 0.047; }
-    50% { opacity: 0.058; }
+@keyframes curve-flow {
+    from { transform: translate3d(calc(var(--amp, 12px) * -1), 0, 0); }
+    to { transform: translate3d(var(--amp, 12px), 0, 0); }
 }
 
-@keyframes hero-field-flow {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(26px, -10px, 0); }
-}
-
-@keyframes hero-particle-rise {
-    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
-    10%  { transform: translate3d(0, -4vh, 0); opacity: var(--o, 0.05); }
-    80%  { transform: translate3d(0, -72vh, 0); opacity: var(--o, 0.05); }
-    100% { transform: translate3d(0, -88vh, 0); opacity: 0; }
+/* Notebooks e telas estreitas: acalma um pouco o campo */
+@media (max-width: 64em) {
+    .hero__bg-curves .curve {
+        stroke-opacity: calc(var(--o, 0.12) * 0.8);
+    }
 }
 
 .hero__eyebrow {
@@ -170,8 +198,8 @@
 }
 
 .hero__title {
-    font-size: clamp(2.6rem, 7vw, 4.5rem);
-    font-weight: var(--font-weight-semibold);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    font-weight: var(--font-weight-bold);
     line-height: 1.04;
     letter-spacing: -0.03em;
     text-wrap: balance;
@@ -247,7 +275,7 @@
     }
 
     .hero__title {
-        font-size: clamp(2.1rem, 8.6vw, 2.75rem);
+        font-size: clamp(1.85rem, 7vw, 2.75rem);
         line-height: 1.07;
     }
 
@@ -306,7 +334,39 @@
     }
 
     .hero__bg {
-        top: 28%;
-        height: 72%;
+        inset: 0;
+    }
+
+    /* Movel: menos linhas, efeitos mais fracos, fluxo ainda mais lento */
+    .hero__bg-glow {
+        opacity: 0.028;
+        animation: none;
+    }
+
+    .hero__bg-curves .curve {
+        --fdur: 30s;
+    }
+
+    .hero__bg-curves .curve--mhide,
+    .hero__bg-curves .dot--mhide {
+        display: none;
+    }
+}
+
+/* Usuario pede menos movimento: o hero fica quieto e legivel */
+@media (prefers-reduced-motion: reduce) {
+    .hero__bg,
+    .hero__bg-glow,
+    .hero__bg-curves .curve {
+        animation: none;
+    }
+
+    .hero__bg-glow {
+        opacity: 0.03;
+    }
+
+    .hero__bg-curves .dot,
+    .hero__scroll-line::after {
+        display: none;
     }
 }

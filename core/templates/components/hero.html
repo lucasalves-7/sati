@@ -3,22 +3,71 @@
         <div class="hero__bg-glow" data-hero-layer="glow"></div>
         <div class="hero__bg-field" data-hero-layer="field">
             <svg class="hero__bg-curves" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid meet" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <g stroke="#2563eb" stroke-width="0.75" stroke-linecap="round">
-                    <path d="M-60 330 C 140 250, 300 390, 480 300 S 760 210, 940 300 S 1210 250, 1320 330" />
-                    <path d="M-60 440 C 200 380, 360 500, 560 420 S 860 330, 1040 410 S 1250 360, 1320 430" />
-                    <path d="M90 90 C 300 160, 500 60, 720 130 S 1000 200, 1280 110" />
-                    <path d="M-60 280 C 240 340, 620 220, 900 250 S 1240 230, 1320 260" opacity="0.6" />
+                <defs>
+                    <linearGradient id="sat-flow" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#2563eb" stop-opacity="0"/>
+                        <stop offset="0.14" stop-color="#2563eb" stop-opacity="0.8"/>
+                        <stop offset="0.5" stop-color="#2563eb" stop-opacity="1"/>
+                        <stop offset="0.86" stop-color="#2563eb" stop-opacity="0.8"/>
+                        <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="sat-dot" cx="0.5" cy="0.5" r="0.5">
+                        <stop offset="0" stop-color="#9dc3ff" stop-opacity="0.9"/>
+                        <stop offset="1" stop-color="#2563eb" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <g class="hero__bg-curves-path">
+                    <path id="sat-c1" class="curve curve--full curve--d1" style="--o:0.11" d="M-70 96 C 150 72, 340 128, 520 100 S 850 66, 1010 100 S 1200 126, 1270 96"/>
+                    <path id="sat-c2" class="curve curve--full curve--d2" style="--o:0.09" d="M-70 178 C 260 214, 520 138, 740 164 S 1060 206, 1270 170"/>
+                    <path id="sat-c3" class="curve curve--l curve--mhide curve--d3" style="--o:0.12" d="M-70 268 C 130 252, 270 288, 420 264"/>
+                    <path id="sat-c4" class="curve curve--full curve--d4" style="--o:0.08" d="M-70 330 C 230 300, 470 368, 710 336 S 1080 290, 1270 334"/>
+                    <path id="sat-c5" class="curve curve--r curve--mhide curve--d5" style="--o:0.11" d="M 740 216 C 920 236, 1110 202, 1270 226"/>
+                    <path id="sat-c6" class="curve curve--full curve--d6" style="--o:0.07" d="M-70 428 C 260 396, 540 462, 800 428 S 1100 392, 1270 422"/>
+                    <path id="sat-c7" class="curve curve--full curve--mhide curve--d7" style="--o:0.06" d="M-70 496 C 240 472, 480 522, 720 492 S 1020 462, 1270 490"/>
+                </g>
+                <g class="hero__bg-dots">
+                    <circle class="dot" r="2.4" fill="url(#sat-dot)" style="--do:0.30">
+                        <animateMotion dur="18s" begin="-6s" repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#sat-c1"/>
+                        </animateMotion>
+                    </circle>
+                    <circle class="dot" r="2" fill="url(#sat-dot)" style="--do:0.26">
+                        <animateMotion dur="16s" begin="-12s" repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#sat-c2"/>
+                        </animateMotion>
+                    </circle>
+                    <circle class="dot" r="2.6" fill="url(#sat-dot)" style="--do:0.32">
+                        <animateMotion dur="22s" begin="-3s" repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#sat-c4"/>
+                        </animateMotion>
+                    </circle>
+                    <circle class="dot" r="2" fill="url(#sat-dot)" style="--do:0.24">
+                        <animateMotion dur="19s" begin="-9s" repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#sat-c6"/>
+                        </animateMotion>
+                    </circle>
+                    <circle class="dot dot--mhide" r="2.2" fill="url(#sat-dot)" style="--do:0.26">
+                        <animateMotion dur="25s" begin="-5s" repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#sat-c7"/>
+                        </animateMotion>
+                    </circle>
+                    <circle class="dot dot--still dot--mhide" r="1.6" fill="url(#sat-dot)" style="--do:0.20">
+                        <animateMotion dur="240s" begin="-120s" repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#sat-c1"/>
+                        </animateMotion>
+                    </circle>
+                    <circle class="dot dot--still dot--mhide" r="1.8" fill="url(#sat-dot)" style="--do:0.22">
+                        <animateMotion dur="300s" begin="-150s" repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#sat-c2"/>
+                        </animateMotion>
+                    </circle>
+                    <circle class="dot dot--still" r="2" fill="url(#sat-dot)" style="--do:0.25">
+                        <animateMotion dur="260s" begin="-130s" repeatCount="indefinite" calcMode="linear">
+                            <mpath href="#sat-c6"/>
+                        </animateMotion>
+                    </circle>
                 </g>
             </svg>
-        </div>
-        <div class="hero__bg-particles" data-hero-layer="particles">
-            <span class="particle" style="--x:14%;--s:5px;--o:0.05;--d:26s;--delay:-8s"></span>
-            <span class="particle" style="--x:32%;--s:3px;--o:0.04;--d:30s;--delay:-20s"></span>
-            <span class="particle" style="--x:47%;--s:4px;--o:0.05;--d:24s;--delay:-2s"></span>
-            <span class="particle" style="--x:63%;--s:3px;--o:0.04;--d:34s;--delay:-15s"></span>
-            <span class="particle" style="--x:76%;--s:5px;--o:0.05;--d:27s;--delay:-11s"></span>
-            <span class="particle" style="--x:90%;--s:3px;--o:0.04;--d:29s;--delay:-5s"></span>
-            <span class="particle" style="--x:55%;--s:4px;--o:0.04;--d:38s;--delay:-26s"></span>
         </div>
     </div>
 
@@ -33,7 +82,7 @@
             com projeto, instalação e suporte da mesma equipe.
         </p>
         <div class="hero__actions" data-reveal data-rv="hero" style="--reveal-delay:.44s">
-            <a class="btn btn--primary btn--lg hero__primary" href="#contato" data-quote-open>Peça um orçamento</a>
+            <a class="btn btn--primary btn--lg hero__primary" href="#contato" data-quote-open>Solicite um orçamento</a>
             <a class="btn btn--ghost btn--lg hero__ghost" href="#servicos">
                 Ver o que fazemos
                 <svg class="hero__ghost-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">

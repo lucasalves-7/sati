@@ -13,7 +13,7 @@
     padding: 1.75rem;
     border: 1px solid var(--color-border);
     border-radius: var(--border-radius-lg);
-    background-color: transparent;
+    background-color: var(--color-surface);
     transition: background-color var(--transition-normal),
                 border-color var(--transition-normal),
                 transform var(--transition-normal) var(--ease-expo),
@@ -29,6 +29,21 @@
 
 .service:focus-within {
     border-color: var(--color-primary);
+}
+
+.service__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-primary);
+}
+
+.service__icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
 }
 
 .service__title {

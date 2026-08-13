@@ -14,10 +14,19 @@ import os
 
 from pathlib import Path
 
+from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# ---------------------------------------------------------------------------
+# Carregamento do .env local (desenvolvimento). dotenv nunca sobrescreve uma
+# variável já definida no processo (override=False); em produção (Vercel) as
+# variáveis reais têm prioridade e, sem arquivo .env, isto é um no-op.
+# ---------------------------------------------------------------------------
+if (BASE_DIR / ".env").exists():
+    load_dotenv(BASE_DIR / ".env")
 
 
 # ---------------------------------------------------------------------------

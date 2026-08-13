@@ -1,13 +1,4 @@
 /* base.css — shared primitives: container, buttons, section heads, body */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
-:root {
-    --font-weight-light: 300;
-    --font-weight-regular: 400;
-    --font-weight-medium: 500;
-    --font-weight-semibold: 600;
-    --font-weight-bold: 700;
-}
 
 /* Arquitetura de caixa: padding e borda contam dentro da largura declarada.
    Sem isto, .container (width:100% + padding) estoura a viewport horizontalmente. */
@@ -72,7 +63,7 @@ img, svg {
 
 .container {
     width: 100%;
-    max-width: 1120px;
+    max-width: var(--size-container);
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -93,7 +84,7 @@ img, svg {
 }
 
 .section__title {
-    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    font-size: clamp(1.9rem, 3.5vw, 2.5rem);
     font-weight: var(--font-weight-semibold);
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -194,8 +185,8 @@ img, svg {
 }
 
 .js [data-reveal][data-rv="hero"] {
-    --rv-duration: 820ms;
-    --reveal-lift: 22px;
+    --rv-duration: 620ms;
+    --reveal-lift: 20px;
 }
 
 /* Preferencia por menos movimento: tudo instantaneo e quieto */
